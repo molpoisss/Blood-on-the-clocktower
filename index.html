@@ -115,6 +115,12 @@ main{max-width:720px;margin:0 auto;padding:0 14px calc(84px + var(--safe-b))}
 .ch .nm{font-family:"Cinzel",serif;font-weight:700;font-size:15px}
 .ch .ab{margin:2px 0 0;color:#d9d1c5;font-size:14px;line-height:1.4}
 .ch .go{color:var(--mute);font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tags span{font-size:11px;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:1px 6px;color:var(--mute)}
+.tags span.n{color:#cdd8ff;border-color:#3b4466}
+.tags span.nx{color:#ffd9a0;border-color:#6b5530;background:color-mix(in srgb,#c98a2a 14%,var(--bg2))}
+.star{font-size:12.5px;color:var(--mute);margin:10px 2px 0}
+.star b{color:#ffd9a0}
 
 /* fiche (bottom sheet) */
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -272,7 +278,7 @@ const UI = {
   goalEvil:"<b>Ton but :</b> protéger le Démon et mentir jusqu'à ce qu'il ne reste que 2 joueurs vivants.",
   goalTrav:"<b>Ton personnage est public</b>, mais ton camp est secret : le Conteur te dit si tu es gentil ou maléfique.",
   sAb:"Ce que tu fais",sWhen:"Quand",sTip:"Comment le jouer",isMe:"C'est mon personnage",notMe:"Ce n'est plus mon personnage",
-  travnote:"pour les joueurs en plus",mods:"Bon à savoir : ",modif:"si le {n} est en jeu, {d}",
+  travnote:"pour les joueurs en plus",star:"<b>*</b> = ne se réveille pas la première nuit (comme sur les fiches du jeu)",tg:{n1:"1re nuit",nE:"Chaque nuit",nX:"Chaque nuit*",n1X:"1re nuit + chaque nuit*",none:"Pas de réveil",j:"Le jour",x1:"1 fois",mort:"À sa mort",vote:"Vote"},mods:"Bon à savoir : ",modif:"si le {n} est en jeu, {d}",
   nbEmpty:"Note qui est assis où, ce que chacun prétend être et tes soupçons. Tout reste sur ton téléphone.",nbStart:"Créer la table",
   alive:"vivants",need:"votes pour exécuter",ghosts:"votes de morts",
   legend:"Touche un nom pour noter son rôle annoncé et tes notes. Le bouton de droite note tes soupçons : ? → gentil → maléfique.",
@@ -292,7 +298,7 @@ const UI = {
   goalEvil:"<b>Your goal:</b> protect the Demon and lie until only 2 players are left alive.",
   goalTrav:"<b>Your character is public</b>, but your alignment is secret: the Storyteller tells you whether you are good or evil.",
   sAb:"What you do",sWhen:"When",sTip:"How to play it",isMe:"This is my character",notMe:"Not my character anymore",
-  travnote:"for extra players",mods:"Good to know: ",modif:"if the {n} is in play, {d}",
+  travnote:"for extra players",star:"<b>*</b> = does not wake on the first night (as on the game sheets)",tg:{n1:"First night",nE:"Each night",nX:"Each night*",n1X:"First night + each night*",none:"No night wake",j:"Daytime",x1:"Once",mort:"On death",vote:"Vote"},mods:"Good to know: ",modif:"if the {n} is in play, {d}",
   nbEmpty:"Note who sits where, what everyone claims and your suspicions. Everything stays on your phone.",nbStart:"Set up the table",
   alive:"alive",need:"votes to execute",ghosts:"ghost votes",
   legend:"Tap a name to note their claimed role and your notes. The right button tracks your hunch: ? → good → evil.",
@@ -308,8 +314,8 @@ const TYPES = {
  min:{fr:"Sbires",en:"Minions",fr1:"Sbire",en1:"Minion",c:"var(--min)",side:"evil"}, dem:{fr:"Démons",en:"Demons",fr1:"Démon",en1:"Demon",c:"var(--dem)",side:"evil"}, trav:{fr:"Voyageurs",en:"Travellers",fr1:"Voyageur",en1:"Traveller",c:"var(--trav)",side:"trav"}
 };
 const WHEN = {
- fr:{n1:"🌙 Le Conteur te réveille la première nuit",nE:"🌙 Le Conteur te réveille chaque nuit",nX:"🌙 Chaque nuit, sauf la première",j:"☀️ Tu agis pendant le jour",x1:"☝️ Une seule fois dans la partie",p:"♾️ Effet permanent : tu n'as rien à faire",mort:"💀 Ça se déclenche à ta mort",vote:"✋ Ça change ta façon de voter"},
- en:{n1:"🌙 The Storyteller wakes you on the first night",nE:"🌙 The Storyteller wakes you each night",nX:"🌙 Each night, except the first",j:"☀️ You act during the day",x1:"☝️ Only once per game",p:"♾️ Always on: nothing to do",mort:"💀 It triggers when you die",vote:"✋ It changes how you vote"}
+ fr:{n1:"🌙 Le Conteur te réveille la première nuit",nE:"🌙 Le Conteur te réveille chaque nuit",nX:"🌙 Chaque nuit* : jamais la première nuit",j:"☀️ Tu agis pendant le jour",x1:"☝️ Une seule fois dans la partie",p:"♾️ Effet permanent : tu n'as rien à faire",mort:"💀 Ça se déclenche à ta mort",vote:"✋ Ça change ta façon de voter"},
+ en:{n1:"🌙 The Storyteller wakes you on the first night",nE:"🌙 The Storyteller wakes you each night",nX:"🌙 Each night*: never on the first night",j:"☀️ You act during the day",x1:"☝️ Only once per game",p:"♾️ Always on: nothing to do",mort:"💀 It triggers when you die",vote:"✋ It changes how you vote"}
 };
 /* ================= ÉDITIONS ================= */
 const ED = {
@@ -458,8 +464,8 @@ const PAGES = {
   <h2>Words you'll hear</h2><ul><li><b>Drunk / poisoned</b>: your ability doesn't work and your info may be false, without you knowing.</li><li><b>Bluff</b>: claiming to be another character. Evil does it all the time.</li><li>More words in the <a href="#/glossaire">glossary</a>.</li></ul>
   <h2>Your first game</h2><ul><li>Talk! Info you keep to yourself helps nobody.</li><li>Note what everyone claims (<b>My notes</b> tab): contradictions expose evil.</li><li>You can always ask the Storyteller a question in private.</li><li>Don't panic if you're evil: make up a believable good role and stick to it.</li></ul>
   <h2>Travellers</h2><p>A latecomer, an early leaver, or anyone beyond 15 players takes a Traveller: their character is public but their alignment secret. Instead of being executed, they can be <b>exiled</b> by a vote in which even the dead take part.</p>`}},
- glossaire:{fr:{t:"Glossaire",gl:[["Bien / mal","Les deux camps. Bien : Villageois et Exclus. Mal : Sbires et Démon. Ton camp peut changer en cours de partie."],["Bluff","Prétendre être un autre personnage. Le Démon reçoit 3 bluffs sûrs : des rôles gentils absents de la partie."],["Conteur","Le maître du jeu. Il sait tout, réveille les joueurs la nuit et tranche les cas délicats."],["Crépuscule","La fin de la journée, juste avant la nuit."],["Empoisonné","Ta capacité ne marche pas et tes infos peuvent être fausses, à cause d'un personnage maléfique. Tu n'en sais rien."],["Enregistré comme…","Un personnage peut passer pour un autre aux yeux d'une capacité (ex. : Recluse, Spy)."],["Exécution","Le plus voté (au moins la moitié des vivants) meurt en fin de journée. Une seule par jour."],["Exil","Pour les Voyageurs : un vote où tout le monde vote, morts compris. Ce n'est pas une exécution."],["Folie","Sects & Violets : devoir chercher à convaincre qu'on est un certain personnage."],["Grimoire","Le plateau secret du Conteur, où il suit tous les personnages."],["Ivre","Comme empoisonné, mais pour une autre raison (ex. : l'Ivrogne)."],["Leurre","Un joueur gentil que la Fortune Teller voit comme un Démon."],["Nominer","Désigner un joueur pour un vote d'exécution. Une fois par jour, et seulement si tu es vivant."],["Vote fantôme","Le vote unique que garde un mort jusqu'à la fin de la partie."]]},
-  en:{t:"Glossary",gl:[["Good / evil","The two teams. Good: Townsfolk and Outsiders. Evil: Minions and Demon. Your team can change during the game."],["Bluff","Claiming to be another character. The Demon gets 3 safe bluffs: good roles not in play."],["Storyteller","The game master. Knows everything, wakes players at night, settles tricky cases."],["Dusk","The end of the day, right before night."],["Poisoned","Your ability doesn't work and your info may be false, because of an evil character. You don't know it."],["Registers as…","A character may look like another to an ability (e.g. Recluse, Spy)."],["Execution","The top-voted player (at least half of the living) dies at day's end. Once per day."],["Exile","For Travellers: a vote where everyone votes, dead included. Not an execution."],["Madness","Sects & Violets: having to convince others you are a given character."],["Grimoire","The Storyteller's secret board, where they track every character."],["Drunk","Like poisoned, but for another reason (e.g. the Drunk)."],["Red herring","A good player the Fortune Teller sees as a Demon."],["Nominate","Put a player up for an execution vote. Once per day, and only while alive."],["Ghost vote","The single vote a dead player keeps until the end of the game."]]}},
+ glossaire:{fr:{t:"Glossaire",gl:[["Bien / mal","Les deux camps. Bien : Villageois et Exclus. Mal : Sbires et Démon. Ton camp peut changer en cours de partie."],["Bluff","Prétendre être un autre personnage. Le Démon reçoit 3 bluffs sûrs : des rôles gentils absents de la partie."],["Conteur","Le maître du jeu. Il sait tout, réveille les joueurs la nuit et tranche les cas délicats."],["Crépuscule","La fin de la journée, juste avant la nuit."],["Empoisonné","Ta capacité ne marche pas et tes infos peuvent être fausses, à cause d'un personnage maléfique. Tu n'en sais rien."],["Enregistré comme…","Un personnage peut passer pour un autre aux yeux d'une capacité (ex. : Recluse, Spy)."],["Exécution","Le plus voté (au moins la moitié des vivants) meurt en fin de journée. Une seule par jour."],["Exil","Pour les Voyageurs : un vote où tout le monde vote, morts compris. Ce n'est pas une exécution."],["Folie","Sects & Violets : devoir chercher à convaincre qu'on est un certain personnage."],["Grimoire","Le plateau secret du Conteur, où il suit tous les personnages."],["Ivre","Comme empoisonné, mais pour une autre raison (ex. : l'Ivrogne)."],["Leurre","Un joueur gentil que la Fortune Teller voit comme un Démon."],["Nuit*","« Chaque nuit* » veut dire chaque nuit sauf la première : ce personnage ne se réveille pas lors de la première nuit."],["Nominer","Désigner un joueur pour un vote d'exécution. Une fois par jour, et seulement si tu es vivant."],["Vote fantôme","Le vote unique que garde un mort jusqu'à la fin de la partie."]]},
+  en:{t:"Glossary",gl:[["Good / evil","The two teams. Good: Townsfolk and Outsiders. Evil: Minions and Demon. Your team can change during the game."],["Bluff","Claiming to be another character. The Demon gets 3 safe bluffs: good roles not in play."],["Storyteller","The game master. Knows everything, wakes players at night, settles tricky cases."],["Dusk","The end of the day, right before night."],["Poisoned","Your ability doesn't work and your info may be false, because of an evil character. You don't know it."],["Registers as…","A character may look like another to an ability (e.g. Recluse, Spy)."],["Execution","The top-voted player (at least half of the living) dies at day's end. Once per day."],["Exile","For Travellers: a vote where everyone votes, dead included. Not an execution."],["Madness","Sects & Violets: having to convince others you are a given character."],["Grimoire","The Storyteller's secret board, where they track every character."],["Drunk","Like poisoned, but for another reason (e.g. the Drunk)."],["Red herring","A good player the Fortune Teller sees as a Demon."],["Night*","\"Each night*\" means every night except the first: this character does not wake on the first night."],["Nominate","Put a player up for an execution vote. Once per day, and only while alive."],["Ghost vote","The single vote a dead player keeps until the end of the game."]]}},
  boite:{fr:{t:"La boîte",h:`
   <p>Notre grimoire est une boîte imprimée en 3D : fermée c'est un livre, ouverte le couvercle reste incliné devant le Conteur et cache le jeu.</p>
   <h2>Ce que tu vois à table</h2><ul><li><b>LIFE</b> — devant chaque joueur : vivant, puis mort.</li><li><b>VOTES</b> — le vote fantôme des morts : on le rend quand on l'utilise.</li><li><b>Fiches</b> — la liste des personnages de l'édition, à consulter à tout moment.</li></ul>
@@ -533,8 +539,22 @@ function renderChips(){
   $$("#chips button").forEach(b => b.onclick = () => { filt = b.dataset.f; renderChips(); renderChars();
     const g = $("#chars"); if (g.getBoundingClientRect().top < 110) window.scrollTo({top: g.getBoundingClientRect().top + scrollY - 115}); });
 }
+function tags(w){
+  const g = U().tg, o = [];
+  const n1 = w.includes("n1"), nE = w.includes("nE"), nX = w.includes("nX");
+  if (n1 && nX) o.push(`<span class="n nx">🌙 ${g.n1X}</span>`);
+  else if (nX) o.push(`<span class="n nx">🌙 ${g.nX}</span>`);
+  else if (nE) o.push(`<span class="n">🌙 ${g.nE}</span>`);
+  else if (n1) o.push(`<span class="n">🌙 ${g.n1}</span>`);
+  else if (!w.includes("mort")) o.push(`<span>${g.none}</span>`);
+  if (w.includes("j")) o.push(`<span>☀️ ${g.j}</span>`);
+  if (w.includes("x1")) o.push(`<span>☝️ ${g.x1}</span>`);
+  if (w.includes("mort")) o.push(`<span>💀 ${g.mort}</span>`);
+  if (w.includes("vote")) o.push(`<span>✋ ${g.vote}</span>`);
+  return `<div class="tags">${o.join("")}</div>`;
+}
 function renderChars(){
-  const me = getMe(); let h = "";
+  const me = getMe(); let h = `<p class="star">${U().star}</p>`;
   for (const t of ["tf","out","min","dem","trav"]){
     const T = TYPES[t];
     if (filt !== "all" && T.side !== filt) continue;
@@ -542,7 +562,7 @@ function renderChars(){
     const sub = t === "trav" ? U().travnote : sideLab(T.side);
     h += `<div class="grp" style="--t:${T.c}"><h3>${T[L]}</h3><span class="side">${sub}</span><span class="bar"></span></div>`;
     h += list.map(c => `<button class="ch ${me===c[0]?"mine":""}" data-n="${esc(c[0])}" style="--t:${T.c}"><div class="tok">${c[2]}</div><div class="bd">
-        <div class="nm">${c[0]}</div><p class="ab">${L==="fr"?c[3]:c[4]}</p></div><span class="go">›</span></button>`).join("");
+        <div class="nm">${c[0]}</div><p class="ab">${L==="fr"?c[3]:c[4]}</p>${tags(c[5])}</div><span class="go">›</span></button>`).join("");
   }
   $("#chars").innerHTML = h;
   $$("#chars .ch").forEach(a => a.onclick = () => charSheet(a.dataset.n));
